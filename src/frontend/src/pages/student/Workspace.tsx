@@ -232,9 +232,9 @@ export default function Workspace() {
     setRt(null);
   };
 
-  // Hide the tip as soon as the student resumes writing.
+  // Hide the tip as soon as the student resumes writing. The movable window stays until the student closes it.
   useEffect(() => {
-    if (rt && text !== rt.base) dismissRt("typing");
+    if (rt && String(cfg?.realtime_feedback.presentation) !== "window" && text !== rt.base) dismissRt("typing");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
@@ -462,7 +462,7 @@ export default function Workspace() {
 
       {rt && rtMode !== "highlight" && rtMode !== "popup" && (
         <RealtimeView fb={rt.fb} mode={rtMode} canRate={canRate && !!cfg.realtime_feedback.allow_rating}
-                      onRate={(h) => rate(rt.fb, h)} onDismiss={() => dismissRt()} />
+                      onRate={(h) => rate(rt.fb, h)} onDismiss={() => dismissRt()} besidePanel={showPanel && panelOpen} />
       )}
 
       {confirm === "restore" && (

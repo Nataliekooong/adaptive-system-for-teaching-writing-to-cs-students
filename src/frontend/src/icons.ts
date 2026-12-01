@@ -13,7 +13,7 @@ export const icons = {
   pause: "Ⅱ", stop: "■", number: "#", text: "Aa", bullet: "●",
   timer: "⏱️", receipt: "🧾", log: "📜", paused: "⏸", random: "🎲", idea: "💡",
   created: "🕐", delete: "🗑", hidden: "🙈", identity: "🆔", anonymous: "🕶",
-  struggle: "🔥", edit: "✎", celebrate: "🎉", guide: "🧭", error: "❌", status: "◉",
+  struggle: "🔥", grip: "⠿", edit: "✎", celebrate: "🎉", guide: "🧭", error: "❌", status: "◉",
 } as const;
 
 const MODULE_ICONS: Record<string, string> = {
