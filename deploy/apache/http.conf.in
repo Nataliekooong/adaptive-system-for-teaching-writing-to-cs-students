@@ -1,0 +1,15 @@
+<VirtualHost *:80>
+    ServerName @@DOMAIN@@
+    DocumentRoot /var/www/letsencrypt
+
+    <Directory "/var/www/letsencrypt">
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    # Leave HTTP-01 certificate validation reachable during issuance/renewal.
+    RedirectMatch 301 "^/(?!\.well-known/acme-challenge/)(.*)$" "https://@@DOMAIN@@/$1"
+    ErrorLog ${APACHE_LOG_DIR}/writing-tutor-http-error.log
+    CustomLog ${APACHE_LOG_DIR}/writing-tutor-http-access.log combined
+</VirtualHost>

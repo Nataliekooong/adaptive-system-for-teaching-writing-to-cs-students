@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" entityID="https://amber.cas.mcmaster.ca">
+  <SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" AuthnRequestsSigned="true">
+    <KeyDescriptor use="signing">
+      <ds:KeyInfo>
+        <ds:X509Data>
+          <ds:X509Certificate>MIID7zCCAlegAwIBAgIURpRCYBdr+uKxil0Fl1Ng4G8P2bwwDQYJKoZIhvcNAQELBQAwIDEeMBwGA1UEAwwVYW1iZXIuY2FzLm1jbWFzdGVyLmNhMB4XDTI2MTIwNjIxMzcxNVoXDTI3MTIwNjIxMzcxNVowIDEeMBwGA1UEAwwVYW1iZXIuY2FzLm1jbWFzdGVyLmNhMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA18difs6oGq9Aoz8qmBb9YKCVuWzLVVNZVrwJHik54mSI1d6ZYkn9w7lvWWCZCLcKMyRqhnzF10K0s/rVDzJKaPreS1amV2WJjKNS9pnEuMtQTwL4EWnpeNWixqqOFQxfgUDXmda8/DeBV49T+Ue+V9WoStuNYl4a9kh6jFauOp+l3ZOXtG5h6fKBMY5x6kBAbw468LdwSqnHN5Zl6WiKWZLzSgLVcePdB37gZ4adtcQWOVJd09No2of1aU0+89il+GAjzEO9CG9014YixGltR5M7LMMwDxYjd79UvTGlFguwVm0o9Bs2bQhiCQLMYHKJkjRPqWQy3XwFvGmfsOx62+LJnWpCZbX5G/8HmClDpGm+GKodNpB4iXlvmm39JxeibBvz+ddpjzR8dSBZMAYNBcmcH+9GNzcdrrB2oSB9EVjb7FHO1Gs5gQvreWZoxSkZ1hIVUqsSLA+wUY2CfvqqfESROC6rkJ0qjVLJ+gtjkCjrTu9GogQsCJSoApbVFpDlAgMBAAGjITAfMB0GA1UdDgQWBBSYWNYn4SCwnvW63bWdbLYu+2BAkDANBgkqhkiG9w0BAQsFAAOCAYEAdSMuFJ2cM9tvLwPD77QzZq74AE65e8xaX0y8TksaXobjaxEVYW1Bsm3hlrzza+9/BWerJgqrXKcUhiH8fje0X7vp0yH+e2qJFWpi74/uQdeeCQsj0xuG5N/BJQzfPlboGuXHHp2ctu/9TlKGQff8ktKyhBCVd9fJaTKUQ6OE7YrtXizEXX+GG4wrupaSjsZ5MZbFTfZ9fbImOqUmbQsXNj11lIFoYxXf3cP+Z/VhS2/CoiDPSYRtZJgPrzU+HhotqrEz8zPKGzThZNSlAxHHcbgCASNoUSrefli4KHtSf8BoKXm2HU2rYfZ52MNdOGl9BBtRv55xIzrLk93kRwamg1OufnNr37iM1bztJZ+zRkva+QCcRl4izbnUz0AEY/p9t+3Rp5X0iq/jICU/afj1f9WGS5Tv4ZErdFWhfH4eXBOOlVirqx2Lclr8n18dcBiZVhlTFoKBmYEHEqorCKObGYjrTT1jPowxHnLnIIadKQP6hW1wzZVrtK+AZIhzHnHq</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </KeyDescriptor>
+    <KeyDescriptor use="encryption">
+      <ds:KeyInfo>
+        <ds:X509Data>
+          <ds:X509Certificate>MIID7zCCAlegAwIBAgIURpRCYBdr+uKxil0Fl1Ng4G8P2bwwDQYJKoZIhvcNAQELBQAwIDEeMBwGA1UEAwwVYW1iZXIuY2FzLm1jbWFzdGVyLmNhMB4XDTI2MTIwNjIxMzcxNVoXDTI3MTIwNjIxMzcxNVowIDEeMBwGA1UEAwwVYW1iZXIuY2FzLm1jbWFzdGVyLmNhMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA18difs6oGq9Aoz8qmBb9YKCVuWzLVVNZVrwJHik54mSI1d6ZYkn9w7lvWWCZCLcKMyRqhnzF10K0s/rVDzJKaPreS1amV2WJjKNS9pnEuMtQTwL4EWnpeNWixqqOFQxfgUDXmda8/DeBV49T+Ue+V9WoStuNYl4a9kh6jFauOp+l3ZOXtG5h6fKBMY5x6kBAbw468LdwSqnHN5Zl6WiKWZLzSgLVcePdB37gZ4adtcQWOVJd09No2of1aU0+89il+GAjzEO9CG9014YixGltR5M7LMMwDxYjd79UvTGlFguwVm0o9Bs2bQhiCQLMYHKJkjRPqWQy3XwFvGmfsOx62+LJnWpCZbX5G/8HmClDpGm+GKodNpB4iXlvmm39JxeibBvz+ddpjzR8dSBZMAYNBcmcH+9GNzcdrrB2oSB9EVjb7FHO1Gs5gQvreWZoxSkZ1hIVUqsSLA+wUY2CfvqqfESROC6rkJ0qjVLJ+gtjkCjrTu9GogQsCJSoApbVFpDlAgMBAAGjITAfMB0GA1UdDgQWBBSYWNYn4SCwnvW63bWdbLYu+2BAkDANBgkqhkiG9w0BAQsFAAOCAYEAdSMuFJ2cM9tvLwPD77QzZq74AE65e8xaX0y8TksaXobjaxEVYW1Bsm3hlrzza+9/BWerJgqrXKcUhiH8fje0X7vp0yH+e2qJFWpi74/uQdeeCQsj0xuG5N/BJQzfPlboGuXHHp2ctu/9TlKGQff8ktKyhBCVd9fJaTKUQ6OE7YrtXizEXX+GG4wrupaSjsZ5MZbFTfZ9fbImOqUmbQsXNj11lIFoYxXf3cP+Z/VhS2/CoiDPSYRtZJgPrzU+HhotqrEz8zPKGzThZNSlAxHHcbgCASNoUSrefli4KHtSf8BoKXm2HU2rYfZ52MNdOGl9BBtRv55xIzrLk93kRwamg1OufnNr37iM1bztJZ+zRkva+QCcRl4izbnUz0AEY/p9t+3Rp5X0iq/jICU/afj1f9WGS5Tv4ZErdFWhfH4eXBOOlVirqx2Lclr8n18dcBiZVhlTFoKBmYEHEqorCKObGYjrTT1jPowxHnLnIIadKQP6hW1wzZVrtK+AZIhzHnHq</ds:X509Certificate>
+        </ds:X509Data>
+      </ds:KeyInfo>
+    </KeyDescriptor>
+    <SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://amber.cas.mcmaster.ca/mellon/logout" />
+    <AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://amber.cas.mcmaster.ca/mellon/postResponse" index="0" />
+  </SPSSODescriptor>
+</EntityDescriptor>

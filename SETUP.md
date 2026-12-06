@@ -145,6 +145,14 @@ and students `priya`, `marcus`, `alex`, `jordan`, `sam`, `taylor`. Every demo ac
 
 Tests: `cd src/backend && .venv/bin/python -m pytest`
 
+## Deployment and SAML preparation
+
+See [Apache, HTTPS, and SAML SP deployment preparation](docs/deployment-saml.md) for the separate deployment
+Compose file, Apache reverse proxy templates, and the offline SP certificate/metadata generator. These prepare
+the infrastructure; application SSO account mapping and session integration remain to be implemented.
+For Amber's RHEL host, `deploy/compose.gateway-prep.yml` builds Apache/Mellon in a Debian container and serves
+the public SP metadata on host loopback port 8081. Public registration artifacts are in `deploy/registration/amber/`.
+
 ## Plugging in the SLM later
 Implement the JSON contract of `HTTPSLMProvider` in
 [`feedback_service.py`](src/backend/app/services/feedback_service.py), then set `SLM_PROVIDER=http SLM_URL=…`.

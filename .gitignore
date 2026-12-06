@@ -5,3 +5,8 @@ __pycache__/
 .pytest_cache/
 *.db
 .DS_Store
+
+# Deployment credentials, SAML private keys, and generated host-specific config.
+deploy/generated/
+deploy/.env
+deploy/.ssh/

@@ -1,0 +1,2 @@
+# Keep deployment hooks executable by /bin/sh after Windows checkouts.
+deploy/*.sh text eol=lf

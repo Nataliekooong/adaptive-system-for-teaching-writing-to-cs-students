@@ -1,0 +1,11 @@
+# Independently validates Apache/Mellon and serves public SP XML on host loopback.
+# This is preparation only, not a public HTTPS or application login deployment.
+name: writing-tutor-saml-prep
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      - ./generated/sp-metadata.xml:/var/www/sp-metadata.xml:ro,Z
