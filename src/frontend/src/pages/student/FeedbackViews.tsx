@@ -70,7 +70,6 @@ export function ChatPanel({ items, act }: { items: Feedback[]; act: FeedbackActi
         <div key={f.id} style={{ marginBottom: 16 }}>
           <div className="row small faint" style={{ marginBottom: 4 }}>
             <span>{icons.writing} Writing tutor</span>
-            {f.venue === "realtime" && <Tag color="orange">pop-up</Tag>}
             <span className="spacer" />
             <span>{timeAgo(f.created_at)}</span>
           </div>
