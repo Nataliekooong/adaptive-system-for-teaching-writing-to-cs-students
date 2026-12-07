@@ -1,0 +1,9 @@
+{
+  "protocol": "SAML 2.0",
+  "entity_id": "https://amber.cas.mcmaster.ca",
+  "redirect_uri_acs_url": "https://amber.cas.mcmaster.ca/mellon/postResponse",
+  "metadata_url": "https://amber.cas.mcmaster.ca/mellon/metadata",
+  "logout_url": "https://amber.cas.mcmaster.ca/mellon/logout",
+  "public_https_status": "Not yet configured",
+  "idp_registration_status": "Pending university registration and IdP metadata"
+}

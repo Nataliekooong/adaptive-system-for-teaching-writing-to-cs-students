@@ -152,7 +152,9 @@ def test_review_history_without_ai_and_overall_grade(client):
 
 
 @pytest.mark.parametrize("before,after", [("", "Hello"), ("All gone", ""),
-    ("a a a", "a b a"), ("你好，世界。", "你好，新世界！"), ("a\n\nb", "a\n b"),
+    ("a a a", "a b a"),
+    ("\u4f60\u597d\uff0c\u4e16\u754c\u3002", "\u4f60\u597d\uff0c\u65b0\u4e16\u754c\uff01"),
+    ("a\n\nb", "a\n b"),
     ("word " * 300 + "old", "word " * 300 + "new")])
 def test_revision_diff_preserves_documents(before, after):
     from app.services.revisions import text_changes

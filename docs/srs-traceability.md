@@ -10,7 +10,7 @@ Status: ✅ done · 🟡 partial · ⬜ not started. "Module" is the `app/module
 
 | ID | Requirement (short) | Pri | Status | Module | Where |
 |---|---|---|---|---|---|
-| S1 | Log in with McMaster account via SSO | P0 | 🟡 dev password login; SSO method not confirmed (§14) | — | `app/auth.py`, `routers/common.py` |
+| S1 | Log in with McMaster account via SSO | P0 | 🟡 SAML 2.0 selected; SP metadata generated on Amber and Apache/Mellon container verified locally; public HTTPS, IdP registration, and app account mapping remain pending | — | `app/auth.py`, `routers/common.py`, `deploy/`, `scripts/prepare_deployment.py`, `docs/deployment-saml.md` |
 | S2 | First-login questionnaire → initial learner profile | P1 | ✅ | `questionnaire` | `routers/student.py` `/questionnaire`, `pages/student/Questionnaire.tsx` |
 | S3 | Assigned tasks in a collapsible sidebar with prompt, instructions, genre guidance, due date | P0 | ✅ | — | `pages/student/StudentLayout.tsx`, `Workspace.tsx` |
 | S4 | Write and edit a draft in an assignment workspace | P0 | ✅ | — | `Workspace.tsx` |
@@ -88,7 +88,7 @@ Status: ✅ done · 🟡 partial · ⬜ not started. "Module" is the `app/module
 |---|---|---|
 | Usability | Start writing ≤ 10 min after login; SUS ≥ 70; AI never produces a finished draft | 🟡 authorship guard in place; SUS not measured |
 | Performance | Feedback p95 ≤ 15 s; save / undo / revert ≤ 500 ms; ~100 concurrent students | ⬜ not load-tested |
-| Security & privacy | RBAC; students can't see others' work; HTTPS + encryption at rest; hashed passwords; only consenting students in exports | 🟡 RBAC, PBKDF2 hashes, consent filter on export; HTTPS / at-rest encryption are deployment work |
+| Security & privacy | RBAC; students can't see others' work; HTTPS + encryption at rest; hashed passwords; only consenting students in exports | 🟡 RBAC, PBKDF2 hashes, consent filter on export; Apache HTTPS templates prepared but not deployed; at-rest encryption remains deployment work |
 | Reliability | Autosave loses ≤ 30 s; AI outage shows clear error without losing draft; model version + template recorded; backend coverage ≥ 80 %; daily backups | 🟡 autosave ≤ 30 s, outage handling, versions recorded; coverage not measured; backups are deployment work |
 | Data (§8.2) | Events timestamped + pseudonymous + condition-linked; raw keystrokes never logged; append-only except consent withdrawal (R1) | 🟡 consent-withdrawal deletion not implemented |
 

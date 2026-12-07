@@ -1,0 +1,30 @@
+# Included inside the HTTPS virtual host, after a real IdP has been configured.
+<Location "/">
+    MellonEnable info
+    MellonEndpointPath /mellon
+    MellonSPMetadataFile /etc/apache2/writing-tutor/sp-metadata.xml
+    MellonSPPrivateKeyFile /etc/apache2/writing-tutor/sp-private-key.pem
+    MellonSPCertFile /etc/apache2/writing-tutor/sp-cert.pem
+    MellonIdPMetadataFile /etc/apache2/writing-tutor/idp-metadata.xml
+    MellonSecureCookie On
+    MellonCookieSameSite None
+    MellonCookiePath /
+    MellonUser NAME_ID
+    MellonDefaultLoginPath /sso/check
+    MellonRedirectDomains @@DOMAIN@@
+</Location>
+
+Alias "/sso/check" "/var/www/writing-tutor-sso/check.html"
+<Directory "/var/www/writing-tutor-sso">
+    Options -Indexes
+    AllowOverride None
+    Require all granted
+</Directory>
+<Location "/sso/check">
+    AuthType Mellon
+    MellonEnable auth
+    Require valid-user
+    Header always set Cache-Control "no-store"
+</Location>
+
+# This tests the SP only. FastAPI's bearer-token login still needs an SSO bridge.

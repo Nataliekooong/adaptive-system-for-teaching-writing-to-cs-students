@@ -1,0 +1,37 @@
+<VirtualHost *:443>
+    ServerName @@DOMAIN@@
+    SSLEngine On
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+    SSLCertificateFile /etc/letsencrypt/live/@@DOMAIN@@/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/@@DOMAIN@@/privkey.pem
+
+    ProxyRequests Off
+    ProxyPreserveHost On
+    ProxyTimeout 60
+
+    # Reserve SAML and the local login probe before the catch-all frontend proxy.
+    ProxyPass "/mellon" "!"
+    ProxyPass "/sso" "!"
+    ProxyPass "/api/" "http://127.0.0.1:8000/api/"
+    ProxyPassReverse "/api/" "http://127.0.0.1:8000/api/"
+    ProxyPass "/" "http://127.0.0.1:8080/"
+    ProxyPassReverse "/" "http://127.0.0.1:8080/"
+
+    # Only Apache may establish these values. No identity header is trusted yet.
+    RequestHeader unset X-Forwarded-Proto
+    RequestHeader set X-Forwarded-Proto "https"
+    RequestHeader unset X-Forwarded-Host
+    RequestHeader unset X-Forwarded-For
+    RequestHeader unset X-Remote-User
+    RequestHeader unset X-SSO-User
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Install this include only after the IdP metadata is available.
+    IncludeOptional /etc/apache2/writing-tutor/mellon.conf
+
+    ErrorLog ${APACHE_LOG_DIR}/writing-tutor-https-error.log
+    # Do not log SAML query strings, assertions, or identity attributes.
+    CustomLog ${APACHE_LOG_DIR}/writing-tutor-https-access.log "%h %t \"%m %U %H\" %>s %b"
+</VirtualHost>

@@ -1,0 +1,43 @@
+# Standalone deployment file; do not combine with the development compose file.
+# Run from the repository root with --env-file deploy/generated/application.env.
+name: writing-tutor
+
+services:
+  db:
+    image: postgres:16-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tutor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate deploy/generated/application.env first}
+      POSTGRES_DB: tutor
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tutor -d tutor"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build: ../src/backend
+    restart: unless-stopped
+    environment:
+      # The generator uses a URL-safe hexadecimal password.
+      DATABASE_URL: postgresql+psycopg://tutor:${POSTGRES_PASSWORD:?Generate deployment settings first}@db:5432/tutor
+      CORS_ORIGINS: https://${APP_DOMAIN:?Generate deployment settings first}
+      SEED: "0"
+      SLM_PROVIDER: mock
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ../src/frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+
+volumes:
+  pgdata:
