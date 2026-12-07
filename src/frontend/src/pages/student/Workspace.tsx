@@ -1,4 +1,4 @@
-import { icons } from "../../icons";
+import { character, icons } from "../../icons";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { useParams } from "react-router-dom";
 import { api, ApiError } from "../../api";
@@ -232,9 +232,9 @@ export default function Workspace() {
     setRt(null);
   };
 
-  // Hide the tip as soon as the student resumes writing.
+  // Hide the tip as soon as the student resumes writing. The movable window stays until the student closes it.
   useEffect(() => {
-    if (rt && text !== rt.base) dismissRt("typing");
+    if (rt && String(cfg?.realtime_feedback.presentation) !== "window" && text !== rt.base) dismissRt("typing");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text]);
 
@@ -445,7 +445,7 @@ export default function Workspace() {
         {showPanel && panelOpen && (
           <aside className="ws-panel">
             <div className="ws-panel-head">
-              <span>{presentation === "character" ? icons.character : icons.feedback}</span> Feedback
+              <span>{presentation === "character" ? character(cfg.feedback_presentation.character).emoji : icons.feedback}</span> Feedback
               <span className="spacer" />
               <span className="faint small" style={{ fontWeight: 400 }}>{feedback.length} item{feedback.length === 1 ? "" : "s"}</span>
               <button className="icon-btn" onClick={() => setPanelOpen(false)}>{icons.close}</button>
@@ -453,7 +453,7 @@ export default function Workspace() {
             <div className="ws-panel-body">
               {busyFb && <div className="fb-card faint">{icons.template} Reading your draft…</div>}
               {presentation === "character"
-                ? <CharacterPanel items={feedback} act={act} />
+                ? <CharacterPanel items={feedback} act={act} characterKey={cfg.feedback_presentation.character} />
                 : <ChatPanel items={feedback} act={act} />}
             </div>
           </aside>
@@ -462,7 +462,7 @@ export default function Workspace() {
 
       {rt && rtMode !== "highlight" && rtMode !== "popup" && (
         <RealtimeView fb={rt.fb} mode={rtMode} canRate={canRate && !!cfg.realtime_feedback.allow_rating}
-                      onRate={(h) => rate(rt.fb, h)} onDismiss={() => dismissRt()} />
+                      onRate={(h) => rate(rt.fb, h)} onDismiss={() => dismissRt()} besidePanel={showPanel && panelOpen} />
       )}
 
       {confirm === "restore" && (

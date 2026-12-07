@@ -1,5 +1,5 @@
-import { icons } from "../../icons";
-import { useEffect, useRef } from "react";
+import { character, icons } from "../../icons";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { timeAgo } from "../../config";
 import type { Feedback } from "../../types";
 import { RatingScale, Tag } from "../../ui";
@@ -70,7 +70,6 @@ export function ChatPanel({ items, act }: { items: Feedback[]; act: FeedbackActi
         <div key={f.id} style={{ marginBottom: 16 }}>
           <div className="row small faint" style={{ marginBottom: 4 }}>
             <span>{icons.writing} Writing tutor</span>
-            {f.venue === "realtime" && <Tag color="orange">pop-up</Tag>}
             <span className="spacer" />
             <span>{timeAgo(f.created_at)}</span>
           </div>
@@ -83,14 +82,17 @@ export function ChatPanel({ items, act }: { items: Feedback[]; act: FeedbackActi
 }
 
 /** S15 condition "character with a speech bubble" */
-export function CharacterPanel({ items, act }: { items: Feedback[]; act: FeedbackActions }) {
+export function CharacterPanel({ items, act, characterKey }: {
+  items: Feedback[]; act: FeedbackActions; characterKey?: unknown;
+}) {
   const [latest, ...rest] = items;
+  const ch = character(characterKey);
   return (
     <>
       <div className="character">
-        <div className="character-avatar">{icons.character}</div>
+        <div className="character-avatar" aria-label={ch.name}>{ch.emoji}</div>
         <div className="speech">
-          {latest ? <FeedbackBody fb={latest} /> : <span>Hoo! I'm Ollie. Ask me for feedback whenever you're ready.</span>}
+          {latest ? <FeedbackBody fb={latest} /> : <span>{ch.hello} I'm {ch.name}. Ask me for feedback whenever you're ready.</span>}
           {latest && <Actions fb={latest} act={act} />}
         </div>
       </div>
@@ -110,9 +112,9 @@ export function CharacterPanel({ items, act }: { items: Feedback[]; act: Feedbac
  * Real-time presentations (popup / window / highlight note) — itself an A/B variable.
  * `anchorTop`: popup is placed just below the text that triggered it (px from the top of `.editor-wrap`).
  */
-export function RealtimeView({ fb, mode, canRate, onRate, onDismiss, anchorTop }: {
+export function RealtimeView({ fb, mode, canRate, onRate, onDismiss, anchorTop, besidePanel }: {
   fb: Feedback; mode: string; canRate: boolean; onRate: (h: boolean) => void; onDismiss: () => void;
-  anchorTop?: number | null;
+  anchorTop?: number | null; besidePanel?: boolean;
 }) {
   const popRef = useRef<HTMLDivElement>(null);
   const anchored = mode === "popup" && anchorTop != null;
@@ -129,22 +131,70 @@ export function RealtimeView({ fb, mode, canRate, onRate, onDismiss, anchorTop }
       </div>
     </>
   );
-  if (mode === "window") {
-    return (
-      <div className="rt-window">
-        <div className="rt-window-bar"><span>{icons.realtime} Writing tip</span><span className="spacer" />
-          <button className="icon-btn sm" title="Dismiss writing tip" onClick={onDismiss}>{icons.close}</button>
-        </div>
-        <div className="rt-window-body">{body}</div>
-      </div>
-    );
-  }
+  if (mode === "window") return <TipWindow besidePanel={besidePanel} onDismiss={onDismiss}>{body}</TipWindow>;
   if (mode === "highlight") {
     return <div className="rt-highlight-note"><div className="small faint" style={{ marginBottom: 4 }}>{icons.highlight} About the highlighted text</div>{body}</div>;
   }
   return (
     <div ref={popRef} className={`rt-popup${anchored ? " anchored" : ""}`} style={anchored ? { top: anchorTop! } : undefined}>
       <div className="small faint" style={{ marginBottom: 4 }}>{icons.realtime} Quick tip</div>{body}
+    </div>
+  );
+}
+
+/** Where the student last dragged the window; kept for the rest of the page session. */
+let lastWindowPos: { x: number; y: number } | null = null;
+
+/** Window presentation: a small movable window, dragged by its title bar and kept inside the viewport. */
+function TipWindow({ besidePanel, onDismiss, children }: { besidePanel?: boolean; onDismiss: () => void; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const grab = useRef<{ dx: number; dy: number } | null>(null);
+  const posRef = useRef(lastWindowPos);
+  const [pos, setPos] = useState(lastWindowPos);
+  const [dragging, setDragging] = useState(false);
+
+  const clamp = (x: number, y: number) => {
+    const el = ref.current, m = 8;
+    if (!el) return { x, y };
+    return { x: Math.min(Math.max(m, x), window.innerWidth - el.offsetWidth - m),
+             y: Math.min(Math.max(m, y), window.innerHeight - el.offsetHeight - m) };
+  };
+  const move = (p: { x: number; y: number }) => { posRef.current = p; setPos(p); };
+
+  useEffect(() => {
+    const onResize = () => { if (posRef.current) move(clamp(posRef.current.x, posRef.current.y)); };
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || (e.target as HTMLElement).closest("button") || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    grab.current = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+  };
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (grab.current) move(clamp(e.clientX - grab.current.dx, e.clientY - grab.current.dy));
+  };
+  const onUp = () => {
+    if (!grab.current) return;
+    grab.current = null;
+    lastWindowPos = posRef.current;
+    setDragging(false);
+  };
+
+  return (
+    <div ref={ref} className={`rt-window${besidePanel ? " beside-panel" : ""}${dragging ? " dragging" : ""}`}
+         style={pos ? { left: pos.x, top: pos.y, right: "auto", bottom: "auto" } : undefined}>
+      <div className="rt-window-bar" title="Drag to move"
+           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+        <span className="rt-window-grip" aria-hidden>{icons.grip}</span>
+        <span>{icons.realtime} Writing tip</span><span className="spacer" />
+        <button className="icon-btn sm" title="Dismiss writing tip" onClick={onDismiss}>{icons.close}</button>
+      </div>
+      <div className="rt-window-body">{children}</div>
     </div>
   );
 }
